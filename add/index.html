@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tasks for your to-do list</title>
+<style>
+  :root { color-scheme: light dark; --accent: #3f6cb4; }
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 32px 20px; max-width: 480px; margin-inline: auto; }
+  h1 { font-size: 1.4rem; margin: 0 0 16px; }
+  ul { list-style: none; padding: 0; margin: 0 0 24px; }
+  li { padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+  li small { display: block; opacity: .7; }
+  a.button { display: block; text-align: center; padding: 14px; border-radius: 24px; text-decoration: none; font-weight: 600; margin-bottom: 12px; }
+  .primary { background: var(--accent); color: #fff; }
+  .secondary { border: 1px solid var(--accent); color: var(--accent); }
+  p.note { opacity: .7; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1 id="heading">A friend sent you tasks</h1>
+<ul id="tasks"></ul>
+<a id="open" class="button primary" href="#">Add to my to-do list</a>
+<a id="install" class="button secondary" href="#">Get the app on Google Play</a>
+<p class="note" id="note">If you don't have the app yet, your tasks will be waiting the first time you open it.</p>
+<script>
+  // The app's Play Store id. Change it here and in .well-known/assetlinks.json once the real one is picked.
+  const PACKAGE = "com.example.todo";
+
+  const text = new URLSearchParams(location.search).get("t") || "";
+  const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
+  const list = document.getElementById("tasks");
+
+  // Each line is "Task | when", the app's share format; the date parts are written yyyy-mm-dd.
+  for (const line of lines) {
+    const [title, ...when] = line.split("|").map(p => p.trim());
+    const li = document.createElement("li");
+    li.textContent = title;
+    if (when.length) {
+      const small = document.createElement("small");
+      small.textContent = when.map(w => /^\d{4}-\d{2}-\d{2}$/.test(w)
+        ? new Date(w + "T00:00").toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })
+        : w).join(", ");
+      li.appendChild(small);
+    }
+    list.appendChild(li);
+  }
+
+  // The Play Store hands "referrer" to the app after install, so the tasks survive the install.
+  const play = "https://play.google.com/store/apps/details?id=" + PACKAGE +
+    "&referrer=" + encodeURIComponent("t=" + encodeURIComponent(text));
+  // Opens the app on this same link if it's installed, otherwise goes to the Play Store.
+  const open = "intent://" + location.host + location.pathname + location.search +
+    "#Intent;scheme=https;package=" + PACKAGE + ";S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
+
+  document.getElementById("install").href = play;
+  document.getElementById("open").href = open;
+
+  if (!lines.length) {
+    document.getElementById("heading").textContent = "This link has no tasks in it";
+    document.getElementById("open").remove();
+    document.getElementById("note").remove();
+  } else if (!/android/i.test(navigator.userAgent)) {
+    document.getElementById("open").remove();
+    document.getElementById("note").textContent = "Open this link on an Android phone to add these tasks.";
+  }
+  document.title = lines.length === 1 ? lines[0].split("|")[0].trim() : document.title;
+</script>
+</body>
+</html>
