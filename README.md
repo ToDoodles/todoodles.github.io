@@ -2,7 +2,7 @@
 
 The web side of "Send to a friend". A shared task is a link like
 
-    https://heinrich12345.github.io/add/?t=Book%20club%20%7C%202026-12-14%20%7C%20every%20Mon
+    https://todoodles.github.io/add/?t=Book%20club%20%7C%202026-12-14%20%7C%20every%20Mon
 
 - If the friend has the app, Android opens it straight on the "Add these tasks?" screen (an App Link).
 - If not, this page lists the tasks with a button to the Play Store. The tasks go along as the Play install
@@ -10,7 +10,7 @@ The web side of "Send to a friend". A shared task is a link like
 
 ## Publishing it on GitHub Pages (once)
 
-1. Create a public repository named `heinrich12345.github.io`.
+1. Create a public repository named `todoodles.github.io` in the free `todoodles` GitHub organization (a repo with that name only serves at the site root when its owner is called `todoodles`).
 2. Copy everything in this folder into it, including `.nojekyll` and `.well-known/` (without `.nojekyll`,
    GitHub Pages hides folders that start with a dot).
 3. In that repository: Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
