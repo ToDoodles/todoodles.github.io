@@ -8,6 +8,9 @@ The web side of "Send to a friend". A shared task is a link like
 - If not, this page lists the tasks with a button to the Play Store. The tasks go along as the Play install
   referrer, and the app offers them on its first launch (`share/InstallReferrer.kt`).
 
+`privacy/` is the app's privacy policy, at <https://todoodles.github.io/privacy/>. The app's ⋮ menu and the Google Play
+listing link to it, so keep it at that address, and change its date whenever the policy changes.
+
 ## Publishing it on GitHub Pages (once)
 
 1. Create a public repository named `todoodles.github.io` in the free `todoodles` GitHub organization (a repo with that name only serves at the site root when its owner is called `todoodles`).
