@@ -22,11 +22,11 @@
 <h1 id="heading">A friend sent you tasks</h1>
 <ul id="tasks"></ul>
 <a id="open" class="button primary" href="#">Add to my to-do list</a>
-<a id="install" class="button secondary" href="#">Get the app on Google Play</a>
+<a id="install" class="button secondary" href="#">Get ToDoodles on Google Play</a>
 <p class="note" id="note">If you don't have the app yet, your tasks will be waiting the first time you open it.</p>
 <script>
-  // The app's Play Store id. Change it here and in .well-known/assetlinks.json once the real one is picked.
-  const PACKAGE = "com.example.todo";
+  // The app's Play Store id (applicationId). Keep it in step with .well-known/assetlinks.json.
+  const PACKAGE = "io.github.todoodles";
 
   const text = new URLSearchParams(location.search).get("t") || "";
   const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
